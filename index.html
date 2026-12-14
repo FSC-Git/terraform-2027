@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CRISIS TO TERRAFORM — 2027 RICH DIVINE STRATEGY MEETING</title>
-<meta name="claude:search" content="2027 리치디바인 전략미팅 'CRISIS TO TERRAFORM' 행사 웹사이트. 광활한 우주에서 별이 스쳐 지나가며 메인 포스터 이미지로 줌인되는 인트로로 시작하고, 스크롤하면 이글거리는 태양 같은 3D 위기의 행성이 스캔을 거쳐 빛나는 점으로 대륙을 그린 디지털 홀로그램 지구로 바뀐다. 마지막에 일시·장소 안내와 신청하기 버튼이 있는 다크 우주 테마의 원페이지 랜딩 사이트.">
+<meta name="claude:search" content="2027 리치디바인 전략미팅 'CRISIS TO TERRAFORM' 행사 웹사이트. 우주를 떠다니던 우주인이 다가오는 인트로 영상 뒤에 타이틀 글씨가 나타나고, 스크롤하면 이글거리는 태양 같은 3D 위기의 행성이 스캔을 거쳐 빛나는 점으로 대륙을 그린 디지털 홀로그램 지구로 바뀐다. 마지막에 일시·장소 안내와 신청하기 버튼이 있는 다크 우주 테마의 원페이지 랜딩 사이트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
@@ -40,7 +40,9 @@ nav .apply{min-height:clamp(40px,2.6vw,48px);padding:0 clamp(20px,1.8vw,34px);fo
 .hero .pic{position:fixed;inset:0;will-change:transform,opacity}
 .frame{--fw:max(100vw,calc(100svh * 1.7778));position:absolute;left:50%;top:50%;width:var(--fw);aspect-ratio:16/9;transform:translate(-50%,-50%) scale(var(--s,1));opacity:var(--o,1);filter:blur(var(--b,0px));-webkit-mask-image:var(--mk,none);mask-image:var(--mk,none)}
 @media(max-aspect-ratio:1/1){.frame{--fw:182vw}}
-.frame .base{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.frame .base{position:absolute;left:0;top:0;width:100%;height:100%;display:block;transition:opacity 1s}
+.frame .vid{position:absolute;left:0;top:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity 1s;pointer-events:none}
+.frame.vplay .vid{opacity:1}.frame.vplay .base{opacity:0}
 .txt{--fw:min(100vw,calc(100svh * 1.7778));position:absolute;left:50%;top:50%;width:var(--fw);aspect-ratio:16/9;transform:translate(-50%,-50%)}
 @media(max-aspect-ratio:1/1){.txt{--fw:182vw}}
 .tx{position:absolute}
@@ -75,6 +77,7 @@ body:not(.intro) .skip{opacity:0;pointer-events:none}
   <div class="pic">
     <div class="frame">
       <img class="base" src="hero.jpg" alt="CRISIS TO TERRAFORM — 2027 RICH DIVINE STRATEGY MEETING. 위기의 파도를 타고 새로움을 개척하다. 2027.01.12(화) 13:30-17:30, 섬유센터 3층 Tex+Fa Hall">
+      <video class="vid" src="intro.mp4" poster="intro-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
     </div>
     <div class="txt">
       <div class="tx write t-l1" style="left:30.521%;top:11.719%;width:38.021%;--d:1.3s;--w:0s"><img src="t-l1.png" alt=""></div>
@@ -252,13 +255,14 @@ const st=Array.from({length:1100},()=>({x:Math.random()*2-1,y:Math.random()*2-1,
 const port=()=>innerWidth<=innerHeight;
 const D=5200;let t0=null,p=reduce?1:0,vis=true,last=0;
 const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+let vmode=false;
 function setImg(){
-  const e=eio(p);
+  const e=vmode?1:eio(p);
   img.style.setProperty('--s',(.1+.9*e).toFixed(4));
   img.style.setProperty('--o',Math.min(1,e*1.8).toFixed(3));
   img.style.setProperty('--b',((1-e)*5).toFixed(2)+'px');
   if(port())img.style.setProperty('--mk','linear-gradient(transparent,#000 14%,#000 86%,transparent)');
-  else if(p>=1)img.style.setProperty('--mk','none');
+  else if(p>=1||vmode)img.style.setProperty('--mk','none');
   else{const r=(40+140*e).toFixed(1);img.style.setProperty('--mk',`radial-gradient(ellipse ${r}% ${r}% at 50% 48%,#000 50%,transparent 100%)`)}
   if(p>=1&&!hero.classList.contains('reveal')){hero.classList.add('reveal');setTimeout(()=>body.classList.remove('intro'),reduce?0:2600)}
   if(p>=1&&!window.introDone){window.introDone=true;let f=0;const go=()=>{if(!f){f=1;dispatchEvent(new Event('introdone'))}};setTimeout(go,scrollY>40?60:2800);addEventListener('scroll',go,{once:true,passive:true})}
@@ -266,7 +270,7 @@ function setImg(){
 function draw(now){
   const dt=last?Math.min((now-last)/16.7,3):1;last=now;
   if(t0===null)t0=now;
-  if(p<1)p=Math.min(1,(now-t0)/D);
+  if(p<1&&!vmode)p=Math.min(1,(now-t0)/D);
   setImg();
   const sp=p<1?.0016+.034*Math.pow(Math.sin(Math.PI*Math.min(1,p*1.15)),2):.0007;
   x.fillStyle='#020308';x.fillRect(0,0,w,h);
@@ -285,17 +289,23 @@ function draw(now){
   }
   if(vis&&!(reduce&&p>=1))requestAnimationFrame(draw);
 }
-function finish(){if(p<1){p=1;t0=-1e9}}
+function finish(){if(vid&&vmode&&!vid.ended){vid.pause();img.classList.remove('vplay')}if(p<1){p=1;t0=-1e9}}
+const vid=img.querySelector('.vid');
+if(vid&&!reduce&&scrollY<=40){vmode=true;img.classList.add('vplay');
+  vid.addEventListener('ended',finish);vid.addEventListener('error',finish);
+  const pr=vid.play();if(pr&&pr.catch)pr.catch(finish);}
+else if(vid)vid.removeAttribute('src');
 if(reduce||scrollY>40)finish();
 document.getElementById('skip').onclick=finish;
 const pic=hero.querySelector('.pic'),cue=hero.querySelector('.cue');
 function out(){const hp=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.8)));const e=1-Math.pow(1-hp,2);
   pic.style.opacity=Math.max(0,1-hp*1.7).toFixed(3);
-  pic.style.transform=hp>0?`translateX(${(-e*70).toFixed(2)}%)`:'';
+  pic.style.transform=hp>0?`perspective(1400px) translateX(${(-e*70).toFixed(2)}%) rotateY(${(e*30).toFixed(2)}deg)`:'';
   pic.style.filter='';
   pic.style.visibility=hp>=.6?'hidden':'';pic.style.pointerEvents=hp>.25?'none':'';cv.style.visibility=hp>=.5?'hidden':'';
   cv.style.opacity=Math.max(0,1-hp*2).toFixed(3);cv.style.transform=hp>0?`translateX(${(-e*45).toFixed(2)}%)`:'';
-  cue.style.opacity=hp>0?(1-hp*3).toFixed(3):'';
+  cue.style.visibility=hp>.003?'hidden':'';
+  pic.style.webkitMaskImage=pic.style.maskImage=hp>0?`linear-gradient(90deg,#000 ${(100-hp*60).toFixed(1)}%,transparent ${(100-hp*20).toFixed(1)}%)`:'';
   body.classList.toggle('athero',hp<.45);}
 addEventListener('scroll',out,{passive:true});out();
 ['wheel','touchmove','keydown'].forEach(ev=>addEventListener(ev,finish,{once:true,passive:true}));
@@ -467,7 +477,7 @@ let pulse=0;addEventListener('phasepop',()=>{pulse=1});
 let W=0,H=0,mobile=false;
 function size(){W=innerWidth;H=innerHeight;mobile=W<900;R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix()}
 size();addEventListener('resize',size);
-let sc=state(),cur=0,tm=0,last=performance.now();
+let sc=state(),cur=0,tm=0,spin=0,last=performance.now();
 addEventListener('scroll',()=>{sc=state();hudUpdate(sc);if(reduce)frame(last)},{passive:true});
 hudUpdate(sc);
 function frame(now){
@@ -483,7 +493,7 @@ function frame(now){
   C.rotation.y=ue*.38;
   const sz=(mobile?.78:1)*(.85+.25*fin)*(.55+.45*sc.heroT)*(1-.25*sc.out)*(1+.08*bump);
   G.scale.setScalar(sz);U.uC.value.copy(G.position);U.uS.value=sz;
-  planet.rotation.y=tm*.05+cur*1.4-3.4;planet.rotation.x=.3;
+  if(!reduce)spin+=dt*(.05+.4*U.uP.value);planet.rotation.y=-2.2-spin-cur*1.4;planet.rotation.x=.32;
   cv.style.opacity=Math.min(1,sc.heroT*1.6).toFixed(3);
   { const th=Math.tan(C.fov*Math.PI/360),k=th*C.position.z,hh=H/2;
     const pr=Math.tan(Math.asin(Math.min(.99,1.5*sz/C.position.z)))/th*hh;
