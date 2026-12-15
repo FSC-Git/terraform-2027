@@ -22,6 +22,7 @@ a{color:inherit}
 
 <style>
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+@media(max-aspect-ratio:1/1){#gl{bottom:auto;height:100vh}@supports(height:1lvh){#gl{height:100lvh}}}
 nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(14px,1.6vw,30px) clamp(16px,2.2vw,42px);background:linear-gradient(#020308cc,#02030800)}
 nav .logo img{display:block;height:clamp(22px,1.7vw,34px);width:auto}
 .apply{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 32px;border-radius:999px;background:#1c1c1ee6;color:#fff;font-weight:700;font-size:19px;text-decoration:none;border:1.5px solid #d9d9d9b3;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
@@ -42,11 +43,12 @@ nav .apply{min-height:clamp(40px,2.6vw,48px);padding:0 clamp(20px,1.8vw,34px);fo
 @media(max-aspect-ratio:1/1){.frame{--fw:182vw}}
 .frame .base{position:absolute;left:0;top:0;width:100%;height:100%;display:block;transition:opacity 1s}
 .frame .vid{position:absolute;left:0;top:0;width:100%;height:100%;display:block;object-fit:cover;opacity:0;transition:opacity 1s;pointer-events:none}
-.frame.vplay .vid{opacity:1}.frame.vplay .base{opacity:0}
+.frame.vplay .vid{opacity:1}.frame.vplay .base{opacity:0}.frame.cut .vid,.frame.cut .base{transition:none}
 .txt{--fw:min(100vw,calc(100svh * 1.7778));position:absolute;left:50%;top:50%;width:var(--fw);aspect-ratio:16/9;transform:translate(-50%,-50%)}
 @media(max-aspect-ratio:1/1){.txt{--fw:182vw}}
 .tx{position:absolute}
 .tx img{display:block;width:100%;height:auto}
+.txt .t-sub img,.txt .t-tag img,.txt .t-date img,.txt .t-venue img{filter:drop-shadow(0 0 6px #000c) drop-shadow(0 0 14px #0009)}
 .write img{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);-webkit-mask-size:250% 100%;mask-size:250% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
 .reveal .write img{animation:pen var(--d,1.3s) cubic-bezier(.5,0,.3,1) var(--w,0s) forwards}
 @keyframes pen{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
@@ -64,6 +66,41 @@ nav .apply{min-height:clamp(40px,2.6vw,48px);padding:0 clamp(20px,1.8vw,34px);fo
 body.athero nav .apply{opacity:0;pointer-events:none}
 nav .apply{transition:opacity .5s,background .2s,border-color .2s,transform .2s,box-shadow .2s}
 @media (prefers-reduced-motion:reduce){.tx,.hbw{opacity:1!important}.write img{-webkit-mask-image:none;mask-image:none}}
+.mtx{display:none}
+@media(max-aspect-ratio:4/5){
+ .hero{--u:min(1vw,.5625vh);--fu:var(--u);--us:min(var(--u),calc((100vh - var(--u) * 114 - 66px) / 60))}
+ @supports(height:1lvh){.hero{--u:min(1vw,.5625lvh);--fu:var(--u);--us:min(var(--u),calc((100lvh - var(--u) * 114 - 66px) / 60))}}
+ /* 9:16 frame, never cropped: full width (or full height on wide portrait), bottom-anchored to the large viewport so the address bar never moves it */
+ .frame{--fw:calc(var(--u) * 100);aspect-ratio:9/16;top:calc(100vh - var(--fw) * .8889)}
+ @supports(height:1lvh){.frame{top:calc(100lvh - var(--fw) * .8889)}}
+ .frame{-webkit-mask-composite:source-in;mask-composite:intersect}
+ .txt{display:none}
+ .mtx{display:block;position:absolute;left:0;right:0;top:0;height:100vh;text-align:center;color:#fff}
+ @supports(height:1svh){.mtx{height:100svh}}
+ .mtx .tx{position:relative;margin:0 auto}
+ .mtop{--u:var(--us);position:absolute;left:0;right:0;top:max(60px,min(10vh,calc(100vh - var(--fu) * 116 - var(--us) * 60)))}
+ @supports(height:1lvh){.mtop{top:max(60px,min(10svh,calc(100lvh - var(--fu) * 116 - var(--us) * 60)))}}
+ .m1{width:calc(var(--u)*66)}
+ .m2{width:calc(var(--u)*84);margin-top:calc(var(--u)*1.3)!important}
+ .m3{width:calc(var(--u)*72);margin-top:calc(var(--u)*-.6)!important}
+ .m4{font-size:calc(var(--u)*3.05);letter-spacing:.32em;font-weight:500;line-height:1.3;margin-top:calc(var(--u)*.2)!important;padding-left:.32em;white-space:nowrap}
+ .m5{font-size:calc(var(--u)*4.35);letter-spacing:.22em;font-weight:700;line-height:1.3;margin-top:calc(var(--u)*2.4)!important;padding-left:.22em;white-space:nowrap}
+ .m6{width:calc(var(--u)*45);margin-top:calc(var(--u)*3.2)!important;filter:drop-shadow(0 0 calc(var(--u)*3) #3d8bff99)}
+ .m7{width:calc(var(--u)*76);height:calc(var(--u)*3);margin-top:calc(var(--u)*.8)!important;background:radial-gradient(closest-side,#fff,#9cc6ff 22%,#3d8bff00 60%) center/calc(var(--u)*9) 100% no-repeat,linear-gradient(90deg,#3d8bff00,#3d8bffcc 30%,#cfe3ff 50%,#3d8bffcc 70%,#3d8bff00) center/100% 2px no-repeat;filter:drop-shadow(0 0 6px #3d8bff)}
+ .m8{font-size:calc(var(--u)*4.15);letter-spacing:.26em;font-weight:500;line-height:1.3;margin-top:calc(var(--u)*2)!important;padding-left:.26em;white-space:nowrap;color:#e9f0ff}
+ .mtx p.tx{text-shadow:0 0 18px #000a}
+ .mbot{position:absolute;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom))}
+ .m9{font-size:calc(var(--u)*4.6);font-weight:700;letter-spacing:-.01em;line-height:1.35;white-space:nowrap}
+ .m10{font-size:calc(var(--u)*4.4);font-weight:400;line-height:1.35;margin-top:calc(var(--u)*.6)!important}
+ .mtx .hbw{position:relative;left:auto;top:auto;transform:none;display:flex;justify-content:center;margin-top:calc(var(--u)*4.2)}
+ .reveal .mtx .hbw{animation:popm .7s cubic-bezier(.2,1.5,.4,1) 2.65s forwards}
+ .mtx .hb{min-height:40px;font-size:15px;padding:0 24px}
+ .reveal .m5{animation-delay:1.7s}.reveal .m6{animation-delay:1.95s}
+ .reveal .m7{animation-delay:2.05s}.reveal .m8{animation-delay:2.2s}
+ .cue{font-size:11px;bottom:calc(14px + env(safe-area-inset-bottom))}
+ .skip{bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+@keyframes popm{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cue{position:absolute;z-index:1;left:0;right:0;bottom:16px;text-align:center;font-family:Michroma,sans-serif;font-size:13px;letter-spacing:.3em;color:var(--dim);animation:bob 2.2s ease-in-out infinite;transition:opacity .8s}
 @keyframes bob{50%{transform:translateY(8px)}}
@@ -76,7 +113,7 @@ body:not(.intro) .skip{opacity:0;pointer-events:none}
   <canvas id="stars" aria-hidden="true"></canvas>
   <div class="pic">
     <div class="frame">
-      <img class="base" src="hero.jpg" alt="CRISIS TO TERRAFORM — 2027 RICH DIVINE STRATEGY MEETING. 위기의 파도를 타고 새로움을 개척하다. 2027.01.12(화) 13:30-17:30, 섬유센터 3층 Tex+Fa Hall">
+      <picture><source media="(max-aspect-ratio: 4/5)" srcset="hero-m.jpg"><img class="base" src="hero.jpg" alt="CRISIS TO TERRAFORM — 2027 RICH DIVINE STRATEGY MEETING. 위기의 파도를 타고 새로움을 개척하다. 2027.01.12(화) 13:30-17:30, 섬유센터 3층 Tex+Fa Hall"></picture>
       <video class="vid" poster="intro-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
     </div>
     <div class="txt">
@@ -88,6 +125,23 @@ body:not(.intro) .skip{opacity:0;pointer-events:none}
       <div class="tx  t-date" style="left:39.896%;top:83.607%;width:20.208%;"><img src="t-date.png" alt=""></div>
       <div class="tx  t-venue" style="left:43.177%;top:86.848%;width:13.594%;"><img src="t-venue.png" alt=""></div>
       <div class="hbw" style="left:49.95%;top:77.68%"><a class="apply hb" href="#apply">신청하기</a></div>
+    </div>
+    <div class="mtx">
+      <div class="mtop">
+        <div class="tx write t-l1 m1" style="--d:1.3s;--w:0s"><img src="t-l1.png" alt=""></div>
+        <div class="tx write t-l2 m2" style="--d:1.5s;--w:.32s"><img src="t-l2.png" alt=""></div>
+        <div class="tx t-flare m3"><img src="t-flare.png" alt=""></div>
+        <p class="tx t-sub m4">2027 RICH DIVINE STRATEGY MEETING</p>
+        <p class="tx t-sub m5">위기의 파도를 타고 새로움을 개척하다</p>
+        <div class="tx t-sub m6"><img src="y2027.png" alt=""></div>
+        <div class="tx t-flare m7"></div>
+        <p class="tx t-sub m8">새로운 패러다임의 서막이 열립니다</p>
+      </div>
+      <div class="mbot">
+        <p class="tx t-date m9">2027. 01. 12. (TUE) &nbsp;|&nbsp; 13:30 - 17:30</p>
+        <p class="tx t-venue m10">섬유센터 3층 Tex+Fa Hall</p>
+        <div class="hbw m11"><a class="apply hb" href="#apply">신청하기</a></div>
+      </div>
     </div>
   </div>
   <div class="cue">SCROLL TO TERRAFORM ↓</div>
@@ -104,6 +158,9 @@ body:not(.intro) .skip{opacity:0;pointer-events:none}
 .hud .bar{height:6px;border-radius:6px;background:#ffffff1a;margin-top:10px;overflow:hidden}
 .hud .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#ffc24b,var(--green),var(--blue))}
 @media(max-width:700px){.hud{font-size:13px;padding:10px 12px;width:auto;right:16px}.hud .rows{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}}
+@media(max-aspect-ratio:1/1){.hud{left:12px;right:12px;width:auto;max-width:560px;margin:0 auto;bottom:calc(10px + env(safe-area-inset-bottom));padding:7px 12px 9px;font-size:11px;border-radius:12px}
+ .hud .ph{font-size:10px;margin-bottom:3px}.hud .rows{display:grid;grid-template-columns:repeat(4,1fr);column-gap:8px}
+ .hud .row{flex-direction:column;gap:0;line-height:1.4}.hud .bar{height:4px;margin-top:6px}}
 </style>
 <aside class="hud" id="hud" aria-hidden="true">
   <div class="ph" id="hPh">PHASE 01 · CRISIS</div>
@@ -129,6 +186,17 @@ main{position:relative;z-index:2}
 .ch.in h2{animation:flash 1.1s ease-out}
 @keyframes flash{0%{text-shadow:0 0 36px var(--c),0 0 4px #fff;letter-spacing:.14em}100%{text-shadow:none;letter-spacing:.04em}}
 @media(max-width:900px){.ch{align-items:flex-end;padding-bottom:22vh}.ch .box{background:#020308cc;border-radius:0 14px 14px 0;backdrop-filter:blur(4px)}}
+@media(max-aspect-ratio:1/1){
+ .ch{min-height:140vh;padding:0}
+ .ch .box{position:fixed;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));max-width:none;margin:0 auto;width:min(100%,560px);padding:18px 22px 20px;border-left:0;border-radius:0;text-align:center;background:radial-gradient(ellipse 70% 75% at 50% 55%,#020308b3,#02030800);backdrop-filter:none;pointer-events:none}
+ .ch[data-i="2"] .box{bottom:auto;top:calc(62px + 1svh)}
+ .ch .lab{font-size:11px;letter-spacing:.3em}
+ .ch h2{font-size:clamp(28px,8.4vw,40px);margin:6px 0 10px;letter-spacing:.03em}
+ .ch .k{font-size:clamp(19px,5.6vw,25px);line-height:1.32;margin:0 0 10px}
+ .ch p{font-size:clamp(14px,3.9vw,16px);line-height:1.6}
+ .ch.in .box{pointer-events:auto}
+ .ch .box{transform:translateY(18px) scale(.97)}
+}
 </style>
 <main>
   <section class="ch" data-i="0" style="--c:var(--red)">
@@ -230,6 +298,7 @@ footer .d{font-size:13px;letter-spacing:.18em;color:var(--ink);margin-bottom:6px
 #lock .l3{left:0;bottom:-30px;color:#ff7a4d;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.25}}
 @media(max-width:700px){#lock .lb{font-size:11px}#lock .l3{display:none}}
+@media(max-aspect-ratio:1/1){#lock .l2{bottom:auto;top:-30px}}
 </style>
 <div id="lock" aria-hidden="true">
   <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="none" stroke="#7fd8ff" stroke-opacity=".35" stroke-width=".4"/>
@@ -251,17 +320,18 @@ let w=0,h=0;
 function rs(){const d=Math.min(devicePixelRatio,2);w=hero.clientWidth;h=hero.clientHeight;cv.width=w*d;cv.height=h*d;x.setTransform(d,0,0,d,0,0)}
 rs();addEventListener('resize',rs);
 const st=Array.from({length:1100},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random(),t:Math.random()}));
-const port=()=>innerWidth<=innerHeight;
+const port=()=>innerWidth<=innerHeight,tall=()=>matchMedia('(max-aspect-ratio: 4/5)').matches;
 const D=5200;let t0=null,p=reduce?1:0,vis=true,last=0;
 const eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-let vmode=false;
+let vmode=false,panNow=0;
 function setImg(){
   const e=vmode?1:eio(p);
   img.style.setProperty('--s',(.1+.9*e).toFixed(4));
   img.style.setProperty('--o',Math.min(1,e*1.8).toFixed(3));
   img.style.setProperty('--b',((1-e)*5).toFixed(2)+'px');
-  if(port())img.style.setProperty('--mk','linear-gradient(transparent,#000 14%,#000 86%,transparent)');
-  else if(p>=1||vmode)img.style.setProperty('--mk','none');
+  if(tall()){const nar=img.offsetWidth<innerWidth-2;img.style.setProperty('--mk','linear-gradient(transparent,#000 13%)'+(nar?',linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)':''))}
+  else if(port())img.style.setProperty('--mk','linear-gradient(transparent,#000 14%,#000 86%,transparent)');
+  else if(p>=1||vmode)img.style.setProperty('--mk',panNow>0?'linear-gradient(transparent,#000 5%,#000 95%,transparent)':'none');
   else{const r=(40+140*e).toFixed(1);img.style.setProperty('--mk',`radial-gradient(ellipse ${r}% ${r}% at 50% 48%,#000 50%,transparent 100%)`)}
   if(p>=1&&!hero.classList.contains('reveal')){hero.classList.add('reveal');setTimeout(()=>body.classList.remove('intro'),reduce?0:1800)}
   if(p>=1&&!window.introDone){window.introDone=true;let f=0;const go=()=>{if(!f){f=1;dispatchEvent(new Event('introdone'))}};setTimeout(go,scrollY>40?60:2000);addEventListener('scroll',go,{once:true,passive:true})}
@@ -291,9 +361,15 @@ function draw(now){
 function reveal(){if(p<1){p=1;t0=-1e9}}
 function finish(){if(p>=1)return;if(vid&&vmode&&!vid.ended){vid.pause();img.classList.remove('vplay')}reveal()}
 const vid=img.querySelector('.vid');
-if(vid&&!reduce&&scrollY<=40)vid.src=innerWidth<1000?"intro-sm.mp4":"intro.mp4";
+/* portrait phones get the 9:16 cut, landscape the 16:9 upscale (lighter file on small screens) */
+const vmob=tall();
+if(vid&&!reduce&&scrollY<=40){vid.poster=vmob?"intro-m-poster.jpg":"intro-poster.jpg";vid.src=vmob?"intro-m.mp4":innerWidth<1000?"intro-sm.mp4":"intro.mp4"}
+/* the still behind the video is the clip's exact last frame: swap without a fade, then free the decoder */
+function settle(){reveal();img.classList.add('cut');img.classList.remove('vplay');requestAnimationFrame(()=>requestAnimationFrame(()=>{img.classList.remove('cut');vid.removeAttribute('src');vid.load()}))}
 if(vid&&!reduce&&scrollY<=40){vmode=true;img.classList.add('vplay');
-  vid.addEventListener('ended',reveal);vid.addEventListener('error',finish);
+  vid.addEventListener('ended',settle);vid.addEventListener('error',finish);
+  /* rotating the phone mid-clip: show the matching still instead of a mis-shaped video */
+  addEventListener('resize',()=>{if(tall()!==vmob&&img.classList.contains('vplay')){vid.pause();settle()}});
   /* titles start while the astronaut settles in, not after the clip has fully stopped */
   vid.addEventListener('timeupdate',()=>{if(vid.duration&&vid.currentTime>=vid.duration*.7)reveal()});
   const pr=vid.play();if(pr&&pr.catch)pr.catch(finish);}
@@ -302,7 +378,7 @@ if(reduce||scrollY>40)finish();
 document.getElementById('skip').onclick=finish;
 const pic=hero.querySelector('.pic'),cue=hero.querySelector('.cue');
 function out(){
-  const k=Math.min(1,Math.max(0,scrollY/(innerHeight*.9))),pan=k*k*(3-2*k);
+  const k=Math.min(1,Math.max(0,scrollY/(innerHeight*.9))),pan=k*k*(3-2*k);panNow=pan;if(!vis)setImg();
   const fz=innerHeight/2/Math.tan(Math.PI/9),ang=1.2*pan;
   const fw=img.offsetWidth||innerWidth,lim=Math.atan(fz/(fw/2))*.92/1.2;
   const fade=Math.min(1,Math.max(0,(pan-lim*.55)/(lim*.45)));
@@ -336,11 +412,19 @@ modal.onclick=e=>{if(e.target===modal)modal.classList.remove('on')};
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
 
 const chs=[...document.querySelectorAll('.ch')];
+const mob=()=>innerWidth<innerHeight;
+function qpos(){const vh=innerHeight,sy=scrollY,A=[0];
+  chs.forEach(c=>{const r=c.getBoundingClientRect();A.push(r.top+sy+r.height/2-vh/2)});
+  if(sy<=0)return -1;
+  for(let i=0;i<A.length-1;i++)if(sy<A[i+1])return i-1+(sy-A[i])/Math.max(1,A[i+1]-A[i]);
+  return 3+(sy-A[4])/(vh*1.4);}
 let act=-2;
 function pick(){const vh=innerHeight;let a=-1;
-  chs.forEach((c,i)=>{const r=c.querySelector('.box').getBoundingClientRect(),m=(r.top+r.bottom)/2;if(m>vh*.14&&m<vh*.86)a=i});
+  if(mob()){/* portrait: copy is pinned in place and swaps around each section's centre */
+    const q=qpos(),r=Math.round(q);if(r>=0&&r<=3&&Math.abs(q-r)<.36)a=r}
+  else chs.forEach((c,i)=>{const r=c.querySelector('.box').getBoundingClientRect(),m=(r.top+r.bottom)/2;if(m>vh*.14&&m<vh*.86)a=i});
   if(a!==act){act=a;chs.forEach((c,i)=>c.classList.toggle('in',i===a));if(a>=0)dispatchEvent(new CustomEvent('phasepop',{detail:a}))}}
-addEventListener('scroll',pick,{passive:true});pick();
+addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick();
 
 const hud=document.getElementById('hud'),$=id=>document.getElementById(id);
 const phases=['PHASE 01 · CRISIS','PHASE 02 · SCAN','PHASE 03 · TERRAFORM','PHASE 04 · NEW WORLD'];
@@ -528,70 +612,99 @@ const atmo=new THREE.Mesh(new THREE.SphereGeometry(1.5*1.025,64,64),new THREE.Sh
 vertexShader:VS,fragmentShader:`uniform float uP,uR;uniform vec3 uL;varying vec3 vP;varying vec3 vN;varying vec3 vW;void main(){vec3 v=normalize(cameraPosition-vW);vec3 n=normalize(vN);float i=pow(max(0.0,0.6-dot(v,-n)),1.6);float lit=0.15+0.85*smoothstep(-0.35,0.5,dot(n,uL));vec3 c=mix(vec3(0.5,0.6,0.78)*0.35*lit,vec3(0.32,0.6,1.0)*lit*1.5,smoothstep(0.3,0.85,uP));gl_FragColor=vec4(c*i*(1.0-uR),1.0);}`}));
 /* deep-space backdrop: a 360° panorama built from the poster itself (space.jpg),
    so the camera turns through one continuous space instead of sliding a picture */
-const UN={uSpace:{value:null},uDim:{value:1}};
-const neb=new THREE.Mesh(new THREE.SphereGeometry(95,64,32),new THREE.ShaderMaterial({uniforms:UN,side:THREE.BackSide,depthWrite:false,
+const UN={uSpace:{value:null},uDim:{value:1},uQ:{value:0},uPan:{value:0}};
+const neb=new THREE.Mesh(new THREE.SphereGeometry(95,64,32),new THREE.ShaderMaterial({uniforms:UN,side:THREE.BackSide,depthWrite:false,extensions:{derivatives:true},
 vertexShader:`varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
-fragmentShader:NOISE+`uniform sampler2D uSpace;uniform float uDim;varying vec3 vD;
+fragmentShader:NOISE+`uniform sampler2D uSpace;uniform float uDim,uQ,uPan;varying vec3 vD;
+vec3 h3(vec3 p){p=vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6)));return fract(sin(p)*43758.5453);}
+vec3 ry(vec3 d,float a){float c=cos(a),s=sin(a);return vec3(c*d.x+s*d.z,d.y,-s*d.x+c*d.z);}
+/* one jittered star per lattice cell, density varying across the sky */
+float stars(vec3 d,float sc,float dens,float seed){vec3 p=d*sc;vec3 i=floor(p);vec3 f=fract(p);vec3 r=h3(i+seed);
+ float on=step(1.0-dens*(0.35+0.9*smoothstep(-0.5,0.6,sn(d*2.3+seed))),r.x);
+ float px=length(fwidth(p));float dd=length(f-(0.2+0.6*r.zyx));
+ return on*(1.0-smoothstep(px*0.4,px*(1.1+1.4*r.y*r.y),dd))*(0.35+0.65*r.z);}
 void main(){vec3 d=normalize(vD);float th=atan(-d.x,-d.z);float ph=asin(clamp(d.y,-1.0,1.0));
  float v=ph/1.5708+0.5;if(v<0.0||v>1.0){gl_FragColor=vec4(vec3(0.0),1.0);return;}
- float u=th/6.28318+0.5;
- vec3 a=texture2D(uSpace,vec2(u,v)).rgb;
- vec3 b=texture2D(uSpace,vec2(fract(u+0.3719),v)).rgb;
- float dp=abs(mod(th-1.2+3.14159,6.28318)-3.14159);
- float far=smoothstep(0.62,1.0,dp);
- float m=smoothstep(-0.35,0.35,sn(vec3(d.x*1.3,d.y*2.0,d.z*1.3)));
- vec3 c=mix(a,b,m*far);
- c*=mix(1.0,0.65+0.5*smoothstep(-0.6,0.6,sn(d*1.7+vec3(3.0))),far);
+ vec3 c=texture2D(uSpace,vec2(th/6.28318+0.5,v)).rgb;
+ /* nearer star shells sweep past faster than the far nebula */
+ float s1=stars(ry(d,uPan*0.10+uQ*0.05),150.0,0.22,3.0);
+ float s2=stars(ry(d,uPan*0.22+uQ*0.12),80.0,0.10,9.0);
+ c+=vec3(0.75,0.85,1.0)*s1*0.55+vec3(0.9,0.95,1.0)*s2*0.9;
  gl_FragColor=vec4(c*uDim,1.0);}`}));
-new THREE.TextureLoader().load('space.jpg',t=>{t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;UN.uSpace.value=t;});
+new THREE.TextureLoader().load(innerWidth<innerHeight?'space-m.jpg':'space.jpg',t=>{t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;UN.uSpace.value=t;});
 neb.renderOrder=-1;neb.visible=false;neb.position.set(0,0,6.2);S.add(neb);
 const nebOn=setInterval(()=>{if(UN.uSpace.value){neb.visible=true;clearInterval(nebOn)}},100);
 const G=new THREE.Group();G.add(planet,atmo);S.add(G);
 const lock=document.getElementById('lock'),beam=lock.querySelector('.beam'),pct=document.getElementById('lockPct');
 let pulse=0;addEventListener('phasepop',()=>{pulse=1});
 
+/* planet path keyframes in section units (q): x, y, size, camera dolly.
+   Desktop keeps the copy column on the left; portrait keeps the copy at the bottom (top for TERRAFORM). */
+const KD=[[-1,1.7,0,.5,0],[0,1.7,0,.85,0],[.5,1.2,-.15,1.02,-1.1],[1,1.55,.05,.95,-.3],[1.5,1.3,-.3,1.05,-.8],[2,1.95,-.6,1.25,-.6],[2.5,1.6,-.2,1.05,-.3],[3,1.5,.05,1,0]];
+/* portrait keys in screen space: [q, x (-1..1 of width), y (0..1 of the free band), radius (× band height), dolly, band]
+   band: 'b' = between nav and the copy pinned at the bottom, 't' = below the copy pinned on top (TERRAFORM), 'f' = full screen */
+const KM=[[-1,.45,.42,.34,0,'b',0],[0,.42,.44,.56,0,'b',0],[.5,.15,.42,.42,-.5,'f'],[1,-.38,.45,.56,0,'b',1],[1.5,-.05,.5,.44,-.3,'f'],[2,.1,.8,.75,-.3,'t',2],[2.5,.04,.45,.4,-.2,'f'],[3,0,.47,.5,0,'b',3]];
+const boxes=chs.map(c=>c.querySelector('.box'));let KMw=null;
+function bands(){ /* measure where each pinned copy block sits (canvas and copy share the viewport top) */
+  const hw=d=>d*Math.tan(Math.PI/9),top=58;
+  KMw=KM.map(k=>{const [q,ax,ay,r,pz,b,i]=k;let y0=top,y1=H;
+    if(b!=='f'){const bx=boxes[i],h=bx.offsetHeight,cs=getComputedStyle(bx);
+      if(b==='b'){y1=innerHeight-parseFloat(cs.bottom)-h-10}else{y0=parseFloat(cs.top)+h+10}}
+    const band=Math.max(80,y1-y0),wpp=2*hw(6.2+pz)/H;
+    /* never wider than the phone allows; keep the edge that faces the copy where it was */
+    const R=Math.min(r*band,W*(b==='f'?.68:b==='t'?.62:.5)),xp=W/2+ax*W/2;
+    const yp=b==='b'?y0+(ay+r)*band-R:b==='t'?y0+(ay-r)*band+R:y0+ay*band;
+    return [q,(xp-W/2)*wpp,(H/2-yp)*wpp,R*wpp/1.5,pz]})}
+function path(K,q){q=cl(q,K[0][0],K[K.length-1][0]);let i=0;while(i<K.length-2&&q>K[i+1][0])i++;
+  const a=K[i],b=K[i+1],t=ss(a[0],b[0],q);return a.map((v,j)=>v+(b[j]-v)*t);}
 let W=0,H=0,mobile=false;
-function size(){W=innerWidth;H=innerHeight;mobile=W<900;R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix()}
-size();addEventListener('resize',size);
-let sc=state(),cur=0,tm=0,spin=0,rS=0,nS=0,oS=0,xS=0,last=performance.now();
-addEventListener('scroll',()=>{sc=state();hudUpdate(sc);if(reduce)frame(last)},{passive:true});
+/* portrait: size the canvas to the large viewport and ignore address-bar height changes, so the planet never jumps */
+function size(){const m=innerWidth<innerHeight,nw=innerWidth,nh=m?cv.clientHeight:innerHeight;
+  if(nw===W&&nh===H&&m===mobile)return;
+  W=nw;H=nh;mobile=m;R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix()}
+size();addEventListener('resize',()=>{size();KMw=null});if(document.fonts)document.fonts.ready.then(()=>{KMw=null});
+let sc=state(),qT=qpos(),qS=qT,cur=0,tm=0,spin=0,rS=0,nS=0,oS=0,xS=0,last=performance.now();
+addEventListener('scroll',()=>{sc=state();qT=qpos();hudUpdate(sc);if(reduce)frame(last)},{passive:true});
+addEventListener('resize',()=>{sc=state();qT=qpos()});
 hudUpdate(sc);
+const V=new THREE.Vector3();
 function frame(now){
   const dt=Math.min((now-last)/1000,.05);last=now;if(!reduce)tm+=dt;
-  const k8=reduce?1:1-Math.pow(.92,dt*60);cur+=(sc.f-cur)*k8;
+  const k8=reduce?1:1-Math.pow(.92,dt*60);cur+=(sc.f-cur)*k8;qS+=(qT-qS)*k8;
   pulse*=Math.pow(.03,dt);const bump=4*pulse*(1-pulse);
   U.uP.value=ss(.5,.64,cur);U.uTime.value=tm;U.uFlash.value=pulse*pulse;
   const scanA=ss(.18,.28,cur)*(1-ss(.44,.52,cur));U.uScan.value=scanA;
   const sw=1.15-2.3*((tm*.32)%1);U.uSw.value=sw;
-  const tx=mobile?0:1.7,ty=mobile?.75:0,fin=ss(.8,1,cur);
   const lk=k8;rS+=(sc.rT-rS)*lk;nS+=(sc.nw-nS)*lk;oS+=(sc.out-oS)*lk;xS+=(sc.ex-xS)*(reduce?1:1-Math.pow(.8,dt*60));
   U.uR.value=ss(0,1,rS)*U.uP.value;
   const pan=ss(0,1,scrollY/(innerHeight*.9));
   const zp=Math.min(1,.35*ss(0,1,nS)+.65*ss(0,1,oS)),cen=ss(0,.6,zp),ez=ss(0,1,zp);
-  G.position.set(tx*(1-fin*.55)*(1-cen),ty*(1-fin*.4)*(1-cen),0);
+  if(mobile&&!KMw)bands();
+  const [,px,py,ps,pz]=path(mobile?KMw:KD,qS);
+  G.position.set(px*(1-cen),py*(1-cen),0);
   C.rotation.y=YAW*(1-pan);
-  UN.uDim.value=1-.45*ss(.02,.25,cur);
-  const sz=(mobile?.78:1)*(.85+.25*fin)*(.55+.45*sc.heroT)*(1+.08*bump);
+  UN.uDim.value=1-.45*ss(.02,.25,cur);UN.uQ.value=qS;UN.uPan.value=pan;
+  const sz=ps*(1+.08*bump);
   { /* briefing: only the lower curve of the earth shows across the top ~25% */
     const th=Math.tan(Math.PI/9),rr=Math.min(.58,.85*W/H),cyF=.28-rr;
-    const dist=1.5*sz/(2*rr*th),dy=(.5-cyF)*2*th*dist;
-    C.position.z=6.2+(dist-6.2)*ez;
+    const dist=1.5*sz/(2*rr*th),dy=(.5-cyF)*2*th*dist,z0=6.2+pz;
+    C.position.z=z0+(dist-z0)*ez;
     C.position.y=-(dy*ez+xS*2*th*C.position.z);
   }
   G.scale.setScalar(sz);U.uC.value.copy(G.position);U.uS.value=sz;
   if(!reduce)spin+=dt*(.05+.4*U.uP.value);planet.rotation.y=-2.2-spin-cur*1.4;planet.rotation.x=.32;
-  { const th=Math.tan(C.fov*Math.PI/360),k=th*C.position.z,hh=H/2;
-    const pr=Math.tan(Math.asin(Math.min(.99,1.5*sz/C.position.z)))/th*hh;
-    const cx=W/2+G.position.x/k*hh,cy=H/2-G.position.y/k*hh,ls=pr*2.5;
-    lock.style.opacity=scanA.toFixed(3);lock.style.visibility=scanA>.01?'visible':'hidden';
-    if(scanA>.01){
-      lock.style.width=lock.style.height=ls.toFixed(1)+'px';
-      lock.style.transform=`translate(${(cx-ls/2).toFixed(1)}px,${(cy-ls/2).toFixed(1)}px)`;
-      const Rw=1.5*sz,zf=Math.sqrt(Math.max(0,1-sw*sw))*Rw,lineY=ls/2-(sw*Rw)/(C.position.z-zf)/th*hh;beam.style.top=lineY.toFixed(1)+'px';
-      const vis=Math.abs(sw)<1?1:Math.max(0,1-(Math.abs(sw)-1)*8);beam.style.opacity=vis.toFixed(2);
-      beam.style.left=beam.style.right=(50-Math.sqrt(Math.max(0,1-sw*sw))*40-14).toFixed(1)+'%';
-      pct.textContent='ANALYSIS '+String(Math.round(ss(.22,.44,cur)*100)).padStart(2,'0')+'%';
-    }
+  lock.style.opacity=scanA.toFixed(3);lock.style.visibility=scanA>.01?'visible':'hidden';
+  if(scanA>.01){ /* scan overlay follows the projected planet */
+    C.updateMatrixWorld();V.copy(G.position).project(C);
+    const th=Math.tan(C.fov*Math.PI/360),hh=H/2,Rw=1.5*sz,dd=C.position.distanceTo(G.position);
+    const pr=Math.tan(Math.asin(Math.min(.99,Rw/dd)))/th*hh;
+    const cx=(V.x+1)/2*W,cy=(1-V.y)/2*H,ls=pr*(mobile?2.25:2.5);
+    lock.style.width=lock.style.height=ls.toFixed(1)+'px';
+    lock.style.transform=`translate(${(cx-ls/2).toFixed(1)}px,${(cy-ls/2).toFixed(1)}px)`;
+    const zf=Math.sqrt(Math.max(0,1-sw*sw))*Rw,lineY=ls/2-(sw*Rw)/(dd-zf)/th*hh;beam.style.top=lineY.toFixed(1)+'px';
+    const vis=Math.abs(sw)<1?1:Math.max(0,1-(Math.abs(sw)-1)*8);beam.style.opacity=vis.toFixed(2);
+    beam.style.left=beam.style.right=(50-Math.sqrt(Math.max(0,1-sw*sw))*40-14).toFixed(1)+'%';
+    pct.textContent='ANALYSIS '+String(Math.round(ss(.22,.44,cur)*100)).padStart(2,'0')+'%';
   }
   R.render(S,C);
   if(!reduce)requestAnimationFrame(frame);
